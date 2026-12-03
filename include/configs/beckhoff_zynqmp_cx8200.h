@@ -17,8 +17,15 @@
 	"fdt_addr_r=0x28000000\0" \
 	"fpga_fallback_file=CX8200-B000-2.bin\0" \
 	"reset_button_pin=12\0" \
+	/* the phy driver sets LED1 to activity, switch back to link speed */ \
+	"eth_phy_configure_leds=" \
+		"mdio write ${eth_addr} 0x1c 0xb410;" \
+		"echo \"${eth_addr}: LEDs configured\";" \
+		"exit;" \
+	"\0" \
 	"preboot=" \
 	"env set eth_addr ethernet@ff0d0000;" \
+	"run eth_phy_configure_leds;" \
 	"run eth_phy_eee_advertisement_disable;" \
 	"run load_fpga_bitstream;" \
 	"run evaluate_reset_button;" \
