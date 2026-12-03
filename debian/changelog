@@ -1,3 +1,10 @@
+firmware-bhf-zynqmp (2026.4.5-1) trixie; urgency=medium
+
+  * board: beckhoff: cx8200: fix eth speed led blinking on traffic
+  * board: beckhoff: cx9240: move eth led setup to the board header
+
+ -- Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>  Thu, 03 Dec 2026 13:43:46 +0100
+
 firmware-bhf-zynqmp (2026.4.4-1) trixie; urgency=medium
 
   * board: beckhoff: cx9240: fix eth speed led indication on cx9240
